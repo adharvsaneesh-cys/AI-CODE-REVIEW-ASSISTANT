@@ -4,7 +4,7 @@ const {
   generateGeminiReview,
 } = require("../services/geminiReview.service");
 
-const Project = require("../models/Project");
+const Project = require("../models/project");
 const Scan = require("../models/Scan");
 const ZipProjectFile = require("../models/ZipProjectFile");
 
