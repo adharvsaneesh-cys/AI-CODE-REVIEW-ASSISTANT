@@ -1281,21 +1281,6 @@ const createZipCodeScan = async (
       `[ZIP TIMING] Project document save: ${((Date.now() - projectSaveStartedAt) / 1000).toFixed(2)} seconds`,
     );
 
-    if (temporaryZipPath) {
-      try {
-        await fs.promises.unlink(
-          temporaryZipPath,
-        );
-
-        temporaryZipPath = null;
-      } catch (cleanupError) {
-        console.error(
-          "Failed to delete temporary ZIP:",
-          cleanupError.message,
-        );
-      }
-    }
-
     const storedZipMetadata =
       scan.zipMetadata?.toObject
         ? scan.zipMetadata.toObject()
@@ -1350,24 +1335,6 @@ const createZipCodeScan = async (
       "ZIP SCAN CONTROLLER ERROR:",
       error,
     );
-
-    if (temporaryZipPath) {
-      try {
-        await fs.promises.unlink(
-          temporaryZipPath,
-        );
-      } catch (cleanupError) {
-        if (
-          cleanupError.code !==
-          "ENOENT"
-        ) {
-          console.error(
-            "Failed to delete temporary ZIP:",
-            cleanupError.message,
-          );
-        }
-      }
-    }
 
     if (scan) {
       scan.status =
@@ -1453,6 +1420,21 @@ const createZipCodeScan = async (
             : message ||
               "ZIP project analysis failed",
       });
+  } finally {
+    if (temporaryZipPath) {
+      try {
+        await fs.promises.unlink(
+          temporaryZipPath,
+        );
+      } catch (cleanupError) {
+        if (cleanupError.code !== "ENOENT") {
+          console.error(
+            "Failed to delete temporary ZIP:",
+            cleanupError.message,
+          );
+        }
+      }
+    }
   }
 };
 
