@@ -47,3 +47,9 @@ Thumbs.db
 # Local temporary data
 temp/
 tmp/
+
+# Local diagnostic backups - do not deploy
+/BACK-END/backup-zip-diagnostics-20261130/
+/BACK-END/scan.controller-before-timing.js
+/BACK-END/Src/models/ZipProjectFile.backup.js
+/backup-history-optimization-20261130-222401/
