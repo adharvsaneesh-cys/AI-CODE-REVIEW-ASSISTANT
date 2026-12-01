@@ -490,6 +490,10 @@ async function callGemini({
 
               maxOutputTokens,
 
+              thinkingConfig: {
+                thinkingLevel: "low",
+              },
+
               responseMimeType:
                 "application/json",
             },
