@@ -26,12 +26,12 @@ import {
   getNotifications,
   markNotificationsRead,
   NOTIFICATION_EVENT,
-} from "../../services/notifications";
+} from "../../SERVICES/notifications";
 
 import {
   getSettings,
   saveSettings,
-} from "../../services/settings";
+} from "../../SERVICES/settings";
 
 export default function TopBar() {
   const {

@@ -6,7 +6,7 @@ import {
 import { useNavigate } from "react-router-dom";
 
 import { AnalysisContext } from "../../context/analysis-context";
-import { logoutUser } from "../../services/auth";
+import { logoutUser } from "../../SERVICES/auth";
 
 import SidebarMenu from "./SidebarMenu";
 import TopBar from "./TopBar";

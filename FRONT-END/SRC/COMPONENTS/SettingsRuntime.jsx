@@ -1,6 +1,6 @@
 import { useEffect } from "react";
-import { logoutUser } from "../services/auth";
-import { getSettings } from "../services/settings";
+import { logoutUser } from "../SERVICES/auth";
+import { getSettings } from "../SERVICES/settings";
 import "./SettingsRuntime.css";
 
 const ACTIVITY_EVENTS = [

@@ -10,7 +10,7 @@ import {
   UserRound,
 } from "lucide-react";
 
-import { registerUser } from "../services/auth";
+import { registerUser } from "../SERVICES/auth";
 import "../styles/register.css";
 
 function Register() {

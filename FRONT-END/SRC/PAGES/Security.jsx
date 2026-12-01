@@ -23,7 +23,7 @@ import {
   changePassword,
   getSecurityStatus,
   logoutAllSessions,
-} from "../services/security";
+} from "../SERVICES/security";
 
 import "../styles/Security.css";
 

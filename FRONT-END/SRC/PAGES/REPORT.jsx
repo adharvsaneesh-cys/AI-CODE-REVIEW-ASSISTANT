@@ -18,7 +18,7 @@ import {
   AnalysisContext,
 } from "../context/analysis-context";
 
-import { getSettings } from "../services/settings";
+import { getSettings } from "../SERVICES/settings";
 
 import "./Reports.css";
 

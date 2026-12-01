@@ -4,21 +4,21 @@ import {
   Routes,
 } from "react-router-dom";
 
-import Profile from "../pages/Profile";
-import Home from "../pages/Home";
-import Login from "../pages/Login";
-import Register from "../pages/Register";
-import Dashboard from "../pages/Dashboard";
-import Review from "../pages/Review";
-import History from "../pages/History";
-import Report from "../pages/Report";
-import Setting from "../pages/Setting";
-import SecurityRules from "../pages/SecurityRules";
-import Projects from "../pages/Projects";
-import SavedFindings from "../pages/SavedFindings";
-import SecurityTrends from "../pages/SecurityTrends";
-import Security from "../pages/Security";
-import NotFound from "../pages/NotFound";
+import Profile from "../PAGES/PROFILE.jsx";
+import Home from "../PAGES/HOME.jsx";
+import Login from "../PAGES/LOGIN.jsx";
+import Register from "../PAGES/REGISTER.jsx";
+import Dashboard from "../PAGES/DASHBOARD.jsx";
+import Review from "../PAGES/REVIEW.jsx";
+import History from "../PAGES/HISTORY.jsx";
+import Report from "../PAGES/REPORT.jsx";
+import Setting from "../PAGES/Setting.jsx";
+import SecurityRules from "../PAGES/SecurityRules.jsx";
+import Projects from "../PAGES/Projects.jsx";
+import SavedFindings from "../PAGES/SavedFindings.jsx";
+import SecurityTrends from "../PAGES/SecurityTrends.jsx";
+import Security from "../PAGES/Security.jsx";
+import NotFound from "../PAGES/NotFound.jsx";
 
 import ProtectedRoute from "./ProtectedRoute";
 

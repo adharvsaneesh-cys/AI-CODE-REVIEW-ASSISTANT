@@ -1,9 +1,9 @@
-import HowItWorks from "../components/HowItWorks";
-import Stats from "../components/Stats";
-import Features from "../components/Features";
-import Navbar from "../components/layouts/Navbar";
-import Hero from "../components/Hero";
-import Footer from "../components/layouts/Footer";
+import HowItWorks from "../COMPONENTS/HowItWorks";
+import Stats from "../COMPONENTS/Stats";
+import Features from "../COMPONENTS/Features";
+import Navbar from "../COMPONENTS/layouts/navbar";
+import Hero from "../COMPONENTS/Hero";
+import Footer from "../COMPONENTS/layouts/footer";
 import { useNavigate } from "react-router-dom";
 export default function Home() { const navigate = useNavigate();
 

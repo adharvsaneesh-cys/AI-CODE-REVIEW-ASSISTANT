@@ -18,7 +18,7 @@ import {
   useLocation,
 } from "react-router-dom";
 
-import { getStoredUser } from "../../services/auth";
+import { getStoredUser } from "../../SERVICES/auth";
 
 export default function SidebarMenu({ onLogout }) {
   const location = useLocation();

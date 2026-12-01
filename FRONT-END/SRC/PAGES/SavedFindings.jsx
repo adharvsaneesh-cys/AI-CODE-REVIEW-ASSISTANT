@@ -15,7 +15,7 @@ import {
   clearSavedFindings,
   getSavedFindings,
   removeSavedFinding,
-} from "../services/savedFindings";
+} from "../SERVICES/savedFindings";
 
 import "../styles/SavedFindings.css";
 

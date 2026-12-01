@@ -5,7 +5,7 @@ import {
 } from "react";
 
 import { AnalysisContext } from "../../context/analysis-context";
-import { getProjectScanHistory } from "../../services/scan";
+import { getProjectScanHistory } from "../../SERVICES/scan";
 
 export default function RecentScans() {
   const {

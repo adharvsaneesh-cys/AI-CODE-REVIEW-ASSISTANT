@@ -24,11 +24,11 @@ import {
   createProject,
   deleteProject,
   getProjects,
-} from "../services/projects";
+} from "../SERVICES/projects";
 
 import {
   getProjectScanHistory,
-} from "../services/scan";
+} from "../SERVICES/scan";
 
 import "../styles/Projects.css";
 

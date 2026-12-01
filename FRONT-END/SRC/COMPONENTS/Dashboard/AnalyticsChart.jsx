@@ -23,7 +23,7 @@ import { AnalysisContext } from "../../context/analysis-context";
 import {
   getSavedFindings,
   saveFinding,
-} from "../../services/savedFindings";
+} from "../../SERVICES/savedFindings";
 
 import "./AnalyticsChart.css";
 

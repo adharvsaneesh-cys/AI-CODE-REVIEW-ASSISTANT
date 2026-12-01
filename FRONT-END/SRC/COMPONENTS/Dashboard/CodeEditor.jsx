@@ -17,7 +17,7 @@ import {
   generateZipFileAiReview,
   verifyZipProjectFile,
   downloadSecuredZip,
-} from "../../services/scan";
+} from "../../SERVICES/scan";
 
 import "./CodeEditor.css";
 

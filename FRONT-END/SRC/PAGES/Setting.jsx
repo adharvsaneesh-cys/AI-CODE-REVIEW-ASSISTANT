@@ -19,7 +19,7 @@ import {
   DEFAULT_SETTINGS,
   getSettings,
   saveSettings,
-} from "../services/settings";
+} from "../SERVICES/settings";
 
 import "../styles/Setting.css";
 

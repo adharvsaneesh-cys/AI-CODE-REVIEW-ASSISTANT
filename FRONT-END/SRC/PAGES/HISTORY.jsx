@@ -8,7 +8,7 @@ import {
 import { useNavigate } from "react-router-dom";
 
 import { AnalysisContext } from "../context/analysis-context";
-import { getProjectScanHistory } from "../services/scan";
+import { getProjectScanHistory } from "../SERVICES/scan";
 
 import "./History.css";
 

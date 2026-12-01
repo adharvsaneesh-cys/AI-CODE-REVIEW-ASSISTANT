@@ -14,17 +14,17 @@ import {
 import {
   analyzePastedCode,
   analyzeZipProject,
-} from "../../services/scan";
+} from "../../SERVICES/scan";
 import {
   getProjects,
   createProject,
-} from "../../services/projects";
+} from "../../SERVICES/projects";
 import {
   getSettings,
-} from "../../services/settings";
+} from "../../SERVICES/settings";
 import {
   addNotification,
-} from "../../services/notifications";
+} from "../../SERVICES/notifications";
 import "./Upload.css";
 
 const MAX_FILE_SIZE = 5 * 1024 * 1024;

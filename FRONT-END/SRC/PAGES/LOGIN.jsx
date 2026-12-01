@@ -9,7 +9,7 @@ import {
   Sparkles,
 } from "lucide-react";
 
-import { loginUser } from "../services/auth";
+import { loginUser } from "../SERVICES/auth";
 import "../styles/login.css";
 
 function Login() {
