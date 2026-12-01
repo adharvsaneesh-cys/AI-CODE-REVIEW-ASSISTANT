@@ -472,7 +472,7 @@ async function callGemini({
 
   for (
     let attempt = 0;
-    attempt < 3;
+    attempt < 2;
     attempt += 1
   ) {
     try {
@@ -725,7 +725,7 @@ ${securityContext}
     new GoogleGenAI({
       apiKey,
       httpOptions: {
-        timeout: 8000,
+        timeout: 10000,
         retryOptions: {
           attempts: 1,
         },
