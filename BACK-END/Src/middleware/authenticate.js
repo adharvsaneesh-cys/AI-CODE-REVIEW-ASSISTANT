@@ -1,4 +1,4 @@
-const User = require("../models/User");
+const User = require("../models/user");
 const { verifyAccessToken } = require("../utils/tokens");
 
 const authenticate = async (request, response, next) => {
