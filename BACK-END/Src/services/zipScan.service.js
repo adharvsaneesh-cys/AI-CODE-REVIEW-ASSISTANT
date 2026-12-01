@@ -628,6 +628,42 @@ function inspectZipArchive({
       continue;
     }
 
+    const declaredSize =
+      entry.header.size;
+
+    if (
+      !Number.isSafeInteger(declaredSize) ||
+      declaredSize < 0
+    ) {
+      throw new Error(
+        `Invalid ZIP entry size: ${relativePath}`,
+      );
+    }
+
+    if (
+      totalExtractedBytes + declaredSize >
+      MAX_EXTRACTED_SIZE
+    ) {
+      throw new Error(
+        "ZIP archive expands beyond the 5 GB safety limit.",
+      );
+    }
+
+    totalExtractedBytes +=
+      declaredSize;
+
+    if (
+      declaredSize > MAX_FILE_SIZE
+    ) {
+      skippedFiles.push({
+        path: relativePath,
+        reason:
+          "file-too-large",
+      });
+
+      continue;
+    }
+
     let data;
 
     try {
@@ -639,15 +675,11 @@ function inspectZipArchive({
       );
     }
 
-    totalExtractedBytes +=
-      data.length;
-
     if (
-      totalExtractedBytes >
-      MAX_EXTRACTED_SIZE
+      data.length !== declaredSize
     ) {
       throw new Error(
-        "ZIP archive expands beyond the 5 GB safety limit.",
+        `ZIP entry size mismatch: ${relativePath}`,
       );
     }
 
@@ -663,7 +695,6 @@ function inspectZipArchive({
 
       continue;
     }
-
     if (
       looksBinary(data)
     ) {
