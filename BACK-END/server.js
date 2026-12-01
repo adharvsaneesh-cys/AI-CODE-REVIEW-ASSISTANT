@@ -1,14 +1,14 @@
-const dns = require("node:dns");
+﻿const dns = require("node:dns");
 
 dns.setServers(["8.8.8.8", "8.8.4.4"]);
 
 require("dotenv").config();
 
-const app = require("./src/app");
-const connectDatabase = require("./src/config/db");
+const app = require("./Src/app");
+const connectDatabase = require("./Src/config/db");
 
 const PORT = Number(process.env.PORT) || 8001;
-const HOST = process.env.HOST || "127.0.0.1";
+const HOST = process.env.HOST || "0.0.0.0";
 
 const startServer = async () => {
   try {
