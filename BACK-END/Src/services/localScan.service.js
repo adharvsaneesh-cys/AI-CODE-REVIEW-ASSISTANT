@@ -537,24 +537,50 @@ function scanCAndCpp(
     source,
   );
 
-  addMatches(
-    /\bcin\s*>>\s*[A-Za-z_][A-Za-z0-9_]*\b/gi,
-    maskedSource,
-    createRule({
-      ruleId: "cpp-unbounded-cin",
-      title: "Potentially unbounded C++ input",
-      description:
-        "Formatted extraction into a raw character array can overflow the destination when input length is not explicitly constrained.",
-      severity: "high",
-      recommendation:
-        "Prefer std::string with suitable validation or enforce an explicit input width before extracting into a character array.",
-      cwe: "CWE-120",
-      owasp: "A03:2021-Injection",
-      category: "Buffer Overflow",
-    }),
-    issues,
-    source,
-  );
+  const cinInputRegex =
+    /\bcin\s*>>\s*([A-Za-z_][A-Za-z0-9_]*)\b/gi;
+
+  const cinRule = createRule({
+    ruleId: "cpp-unbounded-cin",
+    title: "Potentially unbounded C++ input",
+    description:
+      "Formatted extraction into a fixed-size character array can overflow the destination when input length is not explicitly constrained.",
+    severity: "high",
+    recommendation:
+      "Prefer std::string or enforce an explicit input width before extracting into a fixed-size character array.",
+    cwe: "CWE-120",
+    owasp: "A03:2021-Injection",
+    category: "Buffer Overflow",
+  });
+
+  let cinMatch;
+
+  while ((cinMatch = cinInputRegex.exec(maskedSource)) !== null) {
+    const variableName = cinMatch[1];
+    const precedingCode = maskedSource.slice(0, cinMatch.index);
+
+    const declarationRegex = new RegExp(
+      `\\bchar\\s+${variableName}\\s*\\[[^\\]]*\\]`,
+      "i",
+    );
+
+    if (!declarationRegex.test(precedingCode)) {
+      continue;
+    }
+
+    issues.push({
+      ruleId: cinRule.ruleId,
+      title: cinRule.title,
+      description: cinRule.description,
+      severity: cinRule.severity,
+      recommendation: cinRule.recommendation,
+      cwe: cinRule.cwe,
+      owasp: cinRule.owasp,
+      category: cinRule.category,
+      line: getLineNumber(source, cinMatch.index),
+      column: getColumnNumber(source, cinMatch.index),
+    });
+  }
 
   addMatches(
     /\bsystem\s*\(\s*(?!["'])[^)]*\)/gi,
