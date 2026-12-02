@@ -572,8 +572,9 @@ function scanCAndCpp(
 
       issues.push({
         ruleId: cinRule.ruleId,
-        title: cinRule.title,
-        description: cinRule.description,
+        inputVariable: variableName,
+        title: `${cinRule.title} (${variableName})`,
+        description: `${cinRule.description} Affected variable: ${variableName}.`,
         severity: cinRule.severity,
         recommendation: cinRule.recommendation,
         cwe: cinRule.cwe,
@@ -769,6 +770,7 @@ function deduplicateIssues(issues) {
       issue.ruleId,
       issue.line,
       issue.column,
+      issue.inputVariable || "",
       issue.title,
     ].join("|");
 
