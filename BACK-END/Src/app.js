@@ -77,9 +77,8 @@ app.use(
     ) {
       if (
         !origin ||
-        allowedOrigins.includes(
-          origin,
-        )
+        allowedOrigins.includes(origin) ||
+        /^https:\/\/codeguard-ai-frontend(?:-[a-z0-9]+-neural-ninjas17|-git-deployment-prep-neural-ninjas17)?\.vercel\.app$/i.test(origin)
       ) {
         return callback(
           null,
