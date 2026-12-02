@@ -538,7 +538,7 @@ function scanCAndCpp(
   );
 
   const cinInputRegex =
-    /\bcin\s*>>\s*([A-Za-z_][A-Za-z0-9_]*)\b/gi;
+    /\bcin\s*>>\s*([A-Za-z_][A-Za-z0-9_]*(?:\s*>>\s*[A-Za-z_][A-Za-z0-9_]*)*)/gi;
 
   const cinRule = createRule({
     ruleId: "cpp-unbounded-cin",
@@ -556,32 +556,34 @@ function scanCAndCpp(
   let cinMatch;
 
   while ((cinMatch = cinInputRegex.exec(maskedSource)) !== null) {
-    const variableName = cinMatch[1];
-    const precedingCode = maskedSource.slice(0, cinMatch.index);
+    const inputVariables = cinMatch[1].split(/\s*>>\s*/);
 
-    const declarationRegex = new RegExp(
-      `\\bchar\\s+${variableName}\\s*\\[[^\\]]*\\]`,
-      "i",
-    );
+    for (const variableName of inputVariables) {
+      const precedingCode = maskedSource.slice(0, cinMatch.index);
 
-    if (!declarationRegex.test(precedingCode)) {
-      continue;
+      const declarationRegex = new RegExp(
+        `\\bchar\\s+${variableName}\\s*\\[[^\\]]*\\]`,
+        "i",
+      );
+
+      if (!declarationRegex.test(precedingCode)) {
+        continue;
+      }
+
+      issues.push({
+        ruleId: cinRule.ruleId,
+        title: cinRule.title,
+        description: cinRule.description,
+        severity: cinRule.severity,
+        recommendation: cinRule.recommendation,
+        cwe: cinRule.cwe,
+        owasp: cinRule.owasp,
+        category: cinRule.category,
+        line: getLineNumber(source, cinMatch.index),
+        column: getColumnNumber(source, cinMatch.index),
+      });
     }
-
-    issues.push({
-      ruleId: cinRule.ruleId,
-      title: cinRule.title,
-      description: cinRule.description,
-      severity: cinRule.severity,
-      recommendation: cinRule.recommendation,
-      cwe: cinRule.cwe,
-      owasp: cinRule.owasp,
-      category: cinRule.category,
-      line: getLineNumber(source, cinMatch.index),
-      column: getColumnNumber(source, cinMatch.index),
-    });
   }
-
   addMatches(
     /\bsystem\s*\(\s*(?!["'])[^)]*\)/gi,
     maskedSource,
