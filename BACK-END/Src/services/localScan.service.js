@@ -558,16 +558,47 @@ function scanCAndCpp(
   while ((cinMatch = cinInputRegex.exec(maskedSource)) !== null) {
     const inputVariables = cinMatch[1].split(/\s*>>\s*/);
 
-    for (const variableName of inputVariables) {
+    for (const [inputIndex, variableName] of inputVariables.entries()) {
       const precedingCode = maskedSource.slice(0, cinMatch.index);
 
       const declarationRegex = new RegExp(
-        `\\bchar\\s+${variableName}\\s*\\[[^\\]]*\\]`,
+        `\\bchar\\s+${variableName}\\s*\\[\\s*([^\\]]+)\\s*\\]`,
         "i",
       );
 
-      if (!declarationRegex.test(precedingCode)) {
+      const declarationMatch = declarationRegex.exec(precedingCode);
+
+      if (!declarationMatch) {
         continue;
+      }
+
+      const bufferSize = Number(declarationMatch[1]);
+
+      if (inputIndex === 0) {
+        const widthMatches = [
+          ...precedingCode.matchAll(
+            /\bcin\s*\.\s*width\s*\(\s*(\d+)\s*\)/gi,
+          ),
+        ];
+
+        const lastWidthMatch = widthMatches.at(-1);
+        const previousExtractions = [
+          ...precedingCode.matchAll(/\bcin\s*>>/gi),
+        ];
+
+        const lastExtractionIndex =
+          previousExtractions.at(-1)?.index ?? -1;
+
+        if (
+          lastWidthMatch &&
+          lastWidthMatch.index > lastExtractionIndex
+        ) {
+          const inputWidth = Number(lastWidthMatch[1]);
+
+          if (inputWidth > 0 && inputWidth <= bufferSize) {
+            continue;
+          }
+        }
       }
 
       issues.push({
